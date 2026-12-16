@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تسجيل الدخول — IPTV Portal</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: #080d1a;
+      color: #f8fafc;
+      overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+    .glass-nav {
+      background: rgba(8, 13, 26, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(51, 65, 85, 0.5);
+    }
+    .hero-gradient {
+      background: radial-gradient(circle at 50% 0%, rgba(59, 130, 246, 0.22) 0%, rgba(6, 182, 212, 0.08) 42%, rgba(8, 13, 26, 0) 75%);
+    }
+
+    /* Light / Day Theme Overrides */
+    body.light-theme {
+      background-color: #f4f7fb;
+      color: #0f172a;
+    }
+    body.light-theme .glass-nav {
+      background: rgba(255, 255, 255, 0.92);
+      border-bottom-color: #cbd5e1;
+    }
+    body.light-theme .hero-gradient {
+      background: radial-gradient(circle at 50% 0%, rgba(37, 99, 235, 0.14) 0%, rgba(6, 182, 212, 0.06) 45%, rgba(244, 247, 251, 0) 75%);
+    }
+    body.light-theme .bg-slate-900,
+    body.light-theme .bg-slate-900\/90,
+    body.light-theme .bg-slate-900\/95 {
+      background-color: #ffffff !important;
+      color: #0f172a !important;
+    }
+    body.light-theme .bg-slate-950,
+    body.light-theme .bg-slate-950\/90,
+    body.light-theme .bg-slate-950\/60 {
+      background-color: #f8fafc !important;
+      color: #0f172a !important;
+    }
+    body.light-theme .bg-slate-800 {
+      background-color: #e2e8f0 !important;
+      color: #0f172a !important;
+    }
+    body.light-theme .border-slate-800,
+    body.light-theme .border-slate-800\/80,
+    body.light-theme .border-slate-800\/70,
+    body.light-theme .border-slate-800\/60,
+    body.light-theme .border-slate-700 {
+      border-color: #cbd5e1 !important;
+    }
+    body.light-theme .text-white {
+      color: #0f172a !important;
+    }
+    body.light-theme .text-slate-200,
+    body.light-theme .text-slate-300 {
+      color: #334155 !important;
+    }
+    body.light-theme .text-slate-400,
+    body.light-theme .text-slate-500 {
+      color: #64748b !important;
+    }
+    body.light-theme input,
+    body.light-theme select {
+      background-color: #ffffff !important;
+      color: #0f172a !important;
+      border-color: #cbd5e1 !important;
+    }
+    body.light-theme .pkg-card:hover {
+      background-color: #eff6ff !important;
+      border-color: #2563eb !important;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+    .animate-float-subtle { animation: floatSlow 4.5s ease-in-out infinite; }
+
+    @keyframes navPulsePop {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-2px) scale(1.03); }
+    }
+    .nav-anim-item {
+      animation: navPulsePop 3.6s ease-in-out infinite;
+    }
+    .nav-anim-item:hover {
+      transform: translateY(-2px) scale(1.05);
+      box-shadow: 0 8px 20px -6px rgba(59, 130, 246, 0.45);
+    }
+
+    .pkg-card .hover-details {
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease, opacity 0.3s ease, margin-top 0.3s ease;
+    }
+    .pkg-card:hover .hover-details {
+      max-height: 260px;
+      opacity: 1;
+      margin-top: 12px;
+    }
+    .pkg-card:hover {
+      transform: translateY(-7px) scale(1.015);
+      box-shadow: 0 18px 38px -10px rgba(59, 130, 246, 0.35);
+      border-color: rgba(34, 211, 238, 0.65);
+      background-color: #111c33;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-blue-500 selection:text-white">
+  <header id="app-header" class="glass-nav sticky top-0 z-40"></header>
+  <main class="flex-1">
+
+    <section class="max-w-md mx-auto px-4 py-12">
+      <div class="bg-slate-900 border border-slate-800 rounded-3xl p-7 shadow-2xl">
+        <div class="flex gap-2 bg-slate-950 p-1 rounded-2xl border border-slate-800 mb-6 text-xs font-bold">
+          <button onclick="setAuthMode('login')" id="auth-tab-login" class="flex-1 py-2.5 rounded-xl bg-blue-600 text-white">تسجيل الدخول</button>
+          <button onclick="setAuthMode('register')" id="auth-tab-register" class="flex-1 py-2.5 rounded-xl text-slate-400 hover:text-white">إنشاء حساب عميل</button>
+        </div>
+
+        <form id="login-form" onsubmit="handleLogin(event)" class="space-y-4 text-xs">
+          <div>
+            <label class="block text-slate-300 mb-1.5">البريد الإلكتروني</label>
+            <input type="email" id="login-email" required placeholder="admin@iptv-portal.net" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-white" />
+          </div>
+          <div>
+            <label class="block text-slate-300 mb-1.5">كلمة المرور</label>
+            <input type="password" id="login-pass" required placeholder="••••••••" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-white" />
+          </div>
+          <button type="submit" class="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-extrabold text-sm">دخول</button>
+          <div class="bg-slate-950/90 border border-slate-800 rounded-xl p-3 text-[11px] text-slate-400 space-y-1">
+            <p><strong class="text-amber-400">المدير:</strong> <span class="font-mono text-white">admin@iptv-portal.net</span> / <span class="font-mono text-white">Admin@12345</span></p>
+            <p><strong class="text-cyan-400">عميل تجريبي:</strong> <span class="font-mono text-white">client@test.com</span> / <span class="font-mono text-white">123456</span></p>
+          </div>
+        </form>
+
+        <form id="register-form" onsubmit="handleRegister(event)" class="hidden space-y-4 text-xs">
+          <div>
+            <label class="block text-slate-300 mb-1.5">الاسم الكامل</label>
+            <input type="text" id="reg-name" required class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-white" />
+          </div>
+          <div>
+            <label class="block text-slate-300 mb-1.5">البريد الإلكتروني</label>
+            <input type="email" id="reg-email" required class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-white" />
+          </div>
+          <div>
+            <label class="block text-slate-300 mb-1.5">كلمة المرور</label>
+            <input type="password" id="reg-pass" required minlength="6" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-white" />
+          </div>
+          <button type="submit" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm">إنشاء الحساب وحفظه</button>
+        </form>
+      </div>
+    </section>
+
+  </main>
+  <footer class="border-t border-slate-800/80 bg-slate-950/60 py-5 px-4 text-center text-xs text-slate-500">
+    IPTV Portal — متكامل مع قاعدة بيانات PostgreSQL (`iptv_db`)
+  </footer>
+  <script src="app.js"></script>
+  <script>
+    renderNavbar('auth.html');
+
+    function setAuthMode(mode) {
+      const isLogin = mode === 'login';
+      document.getElementById('login-form').classList.toggle('hidden', !isLogin);
+      document.getElementById('register-form').classList.toggle('hidden', isLogin);
+      document.getElementById('auth-tab-login').className = isLogin ? 'flex-1 py-2.5 rounded-xl bg-blue-600 text-white' : 'flex-1 py-2.5 rounded-xl text-slate-400';
+      document.getElementById('auth-tab-register').className = !isLogin ? 'flex-1 py-2.5 rounded-xl bg-emerald-600 text-white' : 'flex-1 py-2.5 rounded-xl text-slate-400';
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const db = getDB();
+      const email = document.getElementById('login-email').value.trim().toLowerCase();
+      const pass = document.getElementById('login-pass').value;
+      const user = db.users.find(u => u.email.toLowerCase() === email && u.password === pass);
+
+      if (!user) return showToast('بيانات الدخول غير صحيحة.', 'info');
+      if (user.status === 'banned') return showToast('هذا الحساب محظور.', 'info');
+
+      db.currentUser = user;
+      addAccessLog(db, `${user.name} (${user.email})`, 'LOGIN');
+      saveDB(db);
+
+      if (db.pendingCheckout) window.location.href = 'order.html';
+      else if (user.role === 'admin') window.location.href = 'admin.html';
+      else window.location.href = 'index.html';
+    }
+
+    function handleRegister(e) {
+      e.preventDefault();
+      const db = getDB();
+      const name = document.getElementById('reg-name').value.trim();
+      const email = document.getElementById('reg-email').value.trim().toLowerCase();
+      const pass = document.getElementById('reg-pass').value;
+
+      if (db.users.some(u => u.email.toLowerCase() === email)) {
+        return showToast('البريد مستخدم مسبقاً.', 'info');
+      }
+
+      const newUser = { id: db.users.length + 1, name, email, password: pass, role: 'customer', status: 'active' };
+      db.users.push(newUser);
+      db.currentUser = newUser;
+      addAccessLog(db, `${newUser.name} (${newUser.email})`, 'REGISTER & LOGIN');
+      saveDB(db);
+
+      if (db.pendingCheckout) window.location.href = 'order.html';
+      else window.location.href = 'index.html';
+    }
+
+  </script>
+</body>
+</html>

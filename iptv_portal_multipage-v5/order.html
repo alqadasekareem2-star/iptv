@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>طلب اشتراك — IPTV Portal</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: #080d1a;
+      color: #f8fafc;
+      overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+    .glass-nav {
+      background: rgba(8, 13, 26, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(51, 65, 85, 0.5);
+    }
+    .hero-gradient {
+      background: radial-gradient(circle at 50% 0%, rgba(59, 130, 246, 0.22) 0%, rgba(6, 182, 212, 0.08) 42%, rgba(8, 13, 26, 0) 75%);
+    }
+
+    /* Light / Day Theme Overrides */
+    body.light-theme {
+      background-color: #f4f7fb;
+      color: #0f172a;
+    }
+    body.light-theme .glass-nav {
+      background: rgba(255, 255, 255, 0.92);
+      border-bottom-color: #cbd5e1;
+    }
+    body.light-theme .hero-gradient {
+      background: radial-gradient(circle at 50% 0%, rgba(37, 99, 235, 0.14) 0%, rgba(6, 182, 212, 0.06) 45%, rgba(244, 247, 251, 0) 75%);
+    }
+    body.light-theme .bg-slate-900,
+    body.light-theme .bg-slate-900\/90,
+    body.light-theme .bg-slate-900\/95 {
+      background-color: #ffffff !important;
+      color: #0f172a !important;
+    }
+    body.light-theme .bg-slate-950,
+    body.light-theme .bg-slate-950\/90,
+    body.light-theme .bg-slate-950\/60 {
+      background-color: #f8fafc !important;
+      color: #0f172a !important;
+    }
+    body.light-theme .bg-slate-800 {
+      background-color: #e2e8f0 !important;
+      color: #0f172a !important;
+    }
+    body.light-theme .border-slate-800,
+    body.light-theme .border-slate-800\/80,
+    body.light-theme .border-slate-800\/70,
+    body.light-theme .border-slate-800\/60,
+    body.light-theme .border-slate-700 {
+      border-color: #cbd5e1 !important;
+    }
+    body.light-theme .text-white {
+      color: #0f172a !important;
+    }
+    body.light-theme .text-slate-200,
+    body.light-theme .text-slate-300 {
+      color: #334155 !important;
+    }
+    body.light-theme .text-slate-400,
+    body.light-theme .text-slate-500 {
+      color: #64748b !important;
+    }
+    body.light-theme input,
+    body.light-theme select {
+      background-color: #ffffff !important;
+      color: #0f172a !important;
+      border-color: #cbd5e1 !important;
+    }
+    body.light-theme .pkg-card:hover {
+      background-color: #eff6ff !important;
+      border-color: #2563eb !important;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+    .animate-float-subtle { animation: floatSlow 4.5s ease-in-out infinite; }
+
+    @keyframes navPulsePop {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-2px) scale(1.03); }
+    }
+    .nav-anim-item {
+      animation: navPulsePop 3.6s ease-in-out infinite;
+    }
+    .nav-anim-item:hover {
+      transform: translateY(-2px) scale(1.05);
+      box-shadow: 0 8px 20px -6px rgba(59, 130, 246, 0.45);
+    }
+
+    .pkg-card .hover-details {
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease, opacity 0.3s ease, margin-top 0.3s ease;
+    }
+    .pkg-card:hover .hover-details {
+      max-height: 260px;
+      opacity: 1;
+      margin-top: 12px;
+    }
+    .pkg-card:hover {
+      transform: translateY(-7px) scale(1.015);
+      box-shadow: 0 18px 38px -10px rgba(59, 130, 246, 0.35);
+      border-color: rgba(34, 211, 238, 0.65);
+      background-color: #111c33;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-blue-500 selection:text-white">
+  <header id="app-header" class="glass-nav sticky top-0 z-40"></header>
+  <main class="flex-1">
+
+    <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <div class="lg:col-span-8 bg-slate-900 border border-slate-800 rounded-3xl p-6 sm:p-8 space-y-7">
+          <div>
+            <span class="text-xs font-bold text-cyan-400">متطلبات الاشتراك</span>
+            <h1 class="text-2xl font-extrabold text-white mt-1">حدد جهازك وتطبيق التشغيل وبيانات البطاقة</h1>
+          </div>
+
+          <div>
+            <label class="block text-sm font-bold text-white mb-3">1. حدد نوع الجهاز / الشاشة</label>
+            <div id="flow-device-options" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+          </div>
+
+          <div class="bg-slate-950 border border-cyan-500/30 rounded-2xl p-4 grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+            <div>
+              <span class="text-slate-400 block mb-1">2. التطبيق المشغّل المناسب لجهازك:</span>
+              <p id="flow-recommended-app" class="text-sm font-extrabold text-cyan-300">-</p>
+            </div>
+            <div>
+              <span class="text-slate-400 block mb-1">سرعة الإنترنت المطلوبة:</span>
+              <p id="flow-required-speed" class="text-sm font-extrabold text-emerald-400">-</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-white mb-2">نظام السداد</label>
+              <select id="flow-payment-plan" onchange="recalculateFlow()" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs text-white">
+                <option value="full">دفع كامل</option>
+                <option value="installment">اشتراك بالتقسيط (دفعتان)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-white mb-2">وسيلة الدفع</label>
+              <select id="flow-pay-method" onchange="toggleCardBox()" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs text-white">
+                <option value="بطاقة بنكية">بطاقة بنكية (Visa / MasterCard)</option>
+                <option value="محفظة إلكترونية">محفظة إلكترونية</option>
+                <option value="تحويل بنكي">تحويل بنكي</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Card Details Section -->
+          <div id="card-details-box" class="bg-slate-950/90 border border-slate-800 rounded-2xl p-4 space-y-3 text-xs">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-white"><i class="fa-regular fa-credit-card text-cyan-400 ml-1.5"></i> بيانات البطاقة</span>
+              <span class="text-[11px] text-slate-400">Visa / MasterCard / Mada</span>
+            </div>
+            <div>
+              <label class="block text-slate-400 mb-1">اسم حامل البطاقة</label>
+              <input type="text" id="card-holder" placeholder="مثال: KAREM AHMED" class="w-full bg-slate-900 border border-slate-800 rounded-xl px-3.5 py-2.5 text-white" />
+            </div>
+            <div>
+              <label class="block text-slate-400 mb-1">رقم البطاقة</label>
+              <input type="text" id="card-number" maxlength="19" placeholder="1234 5678 9012 3456" class="w-full bg-slate-900 border border-slate-800 rounded-xl px-3.5 py-2.5 text-white font-mono" />
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-slate-400 mb-1">تاريخ الانتهاء (MM/YY)</label>
+                <input type="text" id="card-expiry" maxlength="5" placeholder="12/28" class="w-full bg-slate-900 border border-slate-800 rounded-xl px-3.5 py-2.5 text-white font-mono" />
+              </div>
+              <div>
+                <label class="block text-slate-400 mb-1">رمز الأمان (CVV)</label>
+                <input type="password" id="card-cvv" maxlength="4" placeholder="123" class="w-full bg-slate-900 border border-slate-800 rounded-xl px-3.5 py-2.5 text-white font-mono" />
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-white mb-2">كوبون خصم (اختياري)</label>
+            <div class="flex gap-2">
+              <input type="text" id="flow-coupon-input" placeholder="مثال: WELCOME20" class="flex-1 bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2 text-xs text-white uppercase" />
+              <button type="button" onclick="applyFlowCoupon()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold">تطبيق</button>
+            </div>
+            <p id="flow-coupon-msg" class="text-xs mt-1.5 hidden"></p>
+          </div>
+        </div>
+
+        <div class="lg:col-span-4 bg-slate-900 border border-slate-800 rounded-3xl p-6 h-fit space-y-5">
+          <h2 class="text-lg font-extrabold text-white border-b border-slate-800 pb-3">ملخص الطلب</h2>
+          <div class="space-y-2 text-xs">
+            <div class="flex justify-between text-slate-400"><span>الجهاز:</span><span id="fsum-device" class="text-white font-bold">-</span></div>
+            <div class="flex justify-between text-slate-400"><span>التطبيق:</span><span id="fsum-app" class="text-cyan-300 font-bold">-</span></div>
+            <div class="flex justify-between text-slate-400"><span>سرعة النت:</span><span id="fsum-speed" class="text-emerald-300 font-bold">-</span></div>
+            <div class="flex justify-between text-slate-400"><span>الباقة المختارة:</span><span id="fsum-pkg" class="text-white font-bold">-</span></div>
+            <div class="flex justify-between text-slate-400"><span>مدة الاشتراك:</span><span id="fsum-days" class="text-cyan-300 font-bold">-</span></div>
+            <div class="flex justify-between text-slate-400"><span>المستخدمون:</span><span id="fsum-users" class="text-amber-300 font-bold">-</span></div>
+            <div class="flex justify-between text-slate-400"><span>السداد:</span><span id="fsum-plan" class="text-white font-bold">-</span></div>
+            <div class="flex justify-between text-slate-400"><span>إجمالي الباقة:</span><span id="fsum-total" class="text-white font-bold">$0.00</span></div>
+            <div class="flex justify-between text-emerald-400 font-extrabold text-sm pt-2 border-t border-slate-800">
+              <span>المستحق الآن:</span><span id="fsum-due">$0.00</span>
+            </div>
+          </div>
+
+          <button onclick="openPurchaseConfirmModal()" class="w-full py-3.5 rounded-2xl bg-gradient-to-l from-blue-600 to-cyan-600 hover:from-blue-500 hover:to-cyan-500 text-white font-extrabold text-sm shadow-lg shadow-blue-600/25 transition">
+            مراجعة وتأكيد الشراء
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Purchase Confirmation Modal -->
+    <div id="confirm-purchase-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+      <div class="bg-slate-900 border border-slate-800 rounded-3xl max-w-md w-full p-6 relative space-y-4">
+        <button onclick="closePurchaseConfirmModal()" class="absolute top-5 left-5 w-8 h-8 rounded-xl bg-slate-800 text-slate-300 flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+        <div class="flex items-center gap-2.5">
+          <div class="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center">
+            <i class="fa-solid fa-shield-check text-lg"></i>
+          </div>
+          <div>
+            <h3 class="text-base font-extrabold text-white">تأكيد عملية الشراء</h3>
+            <p class="text-[11px] text-slate-400">يرجى مراجعة بيانات الاشتراك والبطاقة قبل الإتمام</p>
+          </div>
+        </div>
+
+        <div id="confirm-summary-box" class="bg-slate-950 border border-slate-800 rounded-2xl p-4 space-y-2 text-xs"></div>
+
+        <div class="flex gap-2.5 pt-1">
+          <button onclick="closePurchaseConfirmModal()" class="flex-1 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs">تعديل</button>
+          <button onclick="finalizePurchase()" class="flex-1 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs">تأكيد الشراء الآن</button>
+        </div>
+      </div>
+    </div>
+
+  </main>
+  <footer class="border-t border-slate-800/80 bg-slate-950/60 py-5 px-4 text-center text-xs text-slate-500">
+    IPTV Portal — متكامل مع قاعدة بيانات PostgreSQL (`iptv_db`)
+  </footer>
+  <script src="app.js"></script>
+  <script>
+    renderNavbar('order.html');
+
+    function toggleCardBox() {
+      const method = document.getElementById('flow-pay-method').value;
+      const box = document.getElementById('card-details-box');
+      box.classList.toggle('hidden', method !== 'بطاقة بنكية');
+    }
+
+    function renderOrderFlow() {
+      const db = getDB();
+      const devices = ['Smart TV', 'Android', 'iPhone / iOS', 'PC / رسيفر'];
+      document.getElementById('flow-device-options').innerHTML = devices.map(dev => {
+        const active = db.flowDevice === dev;
+        return `<button type="button" onclick="selectFlowDevice('${dev}')" class="p-3.5 rounded-2xl border text-xs font-bold transition ${active ? 'bg-blue-600/20 border-blue-500 text-white' : 'bg-slate-950 border-slate-800 text-slate-400 hover:text-white'}">${dev}</button>`;
+      }).join('');
+
+      const pkg = db.packages.find(p => p.id === db.flowPackageId) || db.packages[0];
+      document.getElementById('flow-recommended-app').textContent = deviceAppsMap[db.flowDevice] || (pkg ? pkg.app : 'IPTV Smarters Pro');
+      document.getElementById('flow-required-speed').textContent = pkg ? pkg.speed : '15 Mbps';
+
+      toggleCardBox();
+      recalculateFlow();
+    }
+
+    function selectFlowDevice(dev) {
+      const db = getDB();
+      db.flowDevice = dev;
+      saveDB(db);
+      renderOrderFlow();
+    }
+
+    function applyFlowCoupon() {
+      const db = getDB();
+      const code = document.getElementById('flow-coupon-input').value.trim().toUpperCase();
+      const msg = document.getElementById('flow-coupon-msg');
+      const found = db.coupons.find(c => c.code === code && c.active);
+      msg.classList.remove('hidden', 'text-emerald-400', 'text-rose-400');
+
+      if (!found) {
+        db.appliedCoupon = null;
+        msg.textContent = 'كوبون غير صحيح.';
+        msg.classList.add('text-rose-400');
+      } else {
+        db.appliedCoupon = found;
+        msg.textContent = `تم تطبيق الكوبون (${found.code}) • مدة الكوبون: ${found.durationDays || 30} يوم.`;
+        msg.classList.add('text-emerald-400');
+      }
+      saveDB(db);
+      recalculateFlow();
+    }
+
+    function getPricingDetails() {
+      const db = getDB();
+      const pkg = db.packages.find(p => p.id === db.flowPackageId) || db.packages[0];
+      let total = Number(pkg.price);
+      let extraDays = 0;
+      if (db.appliedCoupon) {
+        total = db.appliedCoupon.type === 'percentage'
+          ? total * (1 - db.appliedCoupon.value / 100)
+          : Math.max(1, total - db.appliedCoupon.value);
+        extraDays = Number(db.appliedCoupon.durationDays || 0);
+      }
+      total = Number(total.toFixed(2));
+      const plan = document.getElementById('flow-payment-plan').value;
+      const dueNow = plan === 'installment' ? Number((total / 2).toFixed(2)) : total;
+      return { pkg, total, dueNow, plan, days: pkg.days + extraDays };
+    }
+
+    function recalculateFlow() {
+      const db = getDB();
+      const { pkg, total, dueNow, plan, days } = getPricingDetails();
+      if (!pkg) return;
+
+      document.getElementById('fsum-device').textContent = db.flowDevice;
+      document.getElementById('fsum-app').textContent = deviceAppsMap[db.flowDevice] || pkg.app;
+      document.getElementById('fsum-speed').textContent = pkg.speed;
+      document.getElementById('fsum-pkg').textContent = pkg.title;
+      document.getElementById('fsum-days').textContent = `${days} يوم`;
+      document.getElementById('fsum-users').textContent = pkg.usersCount > 1 ? `${pkg.usersCount} مستخدمين` : 'مستخدم واحد';
+      document.getElementById('fsum-plan').textContent = plan === 'installment' ? 'تقسيط (دفعتان)' : 'دفع كامل';
+      document.getElementById('fsum-total').textContent = `$${total.toFixed(2)}`;
+      document.getElementById('fsum-due').textContent = `$${dueNow.toFixed(2)}`;
+    }
+
+    function validateCardInputsIfNeeded() {
+      const method = document.getElementById('flow-pay-method').value;
+      if (method !== 'بطاقة بنكية') return { ok: true, masked: method };
+
+      const holder = document.getElementById('card-holder').value.trim();
+      const rawNum = document.getElementById('card-number').value.replace(/\s+/g, '');
+      const expiry = document.getElementById('card-expiry').value.trim();
+      const cvv = document.getElementById('card-cvv').value.trim();
+
+      if (!holder) return { ok: false, msg: 'يرجى إدخال اسم حامل البطاقة.' };
+      if (rawNum.length < 12 || !/^\d+$/.test(rawNum)) return { ok: false, msg: 'يرجى إدخال رقم بطاقة صحيح.' };
+      if (!/^(0[1-9]|1[0-2])\/\d{2}$/.test(expiry)) return { ok: false, msg: 'يرجى إدخال تاريخ الانتهاء بصيغة MM/YY.' };
+      if (cvv.length < 3 || !/^\d+$/.test(cvv)) return { ok: false, msg: 'يرجى إدخال رمز CVV صحيح.' };
+
+      const last4 = rawNum.slice(-4);
+      return { ok: true, masked: `بطاقة •••• ${last4} (${holder})` };
+    }
+
+    function openPurchaseConfirmModal() {
+      const db = getDB();
+      if (!db.currentUser) {
+        db.pendingCheckout = true;
+        saveDB(db);
+        window.location.href = 'auth.html';
+        return;
+      }
+
+      const cardCheck = validateCardInputsIfNeeded();
+      if (!cardCheck.ok) {
+        showToast(cardCheck.msg, 'info');
+        return;
+      }
+
+      const { pkg, total, dueNow, plan, days } = getPricingDetails();
+      const appName = deviceAppsMap[db.flowDevice] || pkg.app;
+
+      document.getElementById('confirm-summary-box').innerHTML = `
+        <div class="flex justify-between text-slate-400"><span>الباقة:</span><span class="text-white font-bold">${pkg.title}</span></div>
+        <div class="flex justify-between text-slate-400"><span>الجهاز / التطبيق:</span><span class="text-cyan-300 font-bold">${db.flowDevice} • ${appName}</span></div>
+        <div class="flex justify-between text-slate-400"><span>المدة والسرعة:</span><span class="text-emerald-300 font-bold">${days} يوم • ${pkg.speed}</span></div>
+        <div class="flex justify-between text-slate-400"><span>نظام السداد:</span><span class="text-white font-bold">${plan === 'installment' ? 'تقسيط (دفعتان)' : 'دفع كامل'}</span></div>
+        <div class="flex justify-between text-slate-400"><span>بيانات الدفع:</span><span class="text-amber-300 font-bold">${cardCheck.masked}</span></div>
+        <div class="flex justify-between text-emerald-400 font-extrabold text-sm pt-2 border-t border-slate-800">
+          <span>المبلغ المستحق الآن:</span><span>$${dueNow.toFixed(2)}</span>
+        </div>
+        <div class="flex justify-between text-slate-400 text-[11px]">
+          <span>إجمالي قيمة الاشتراك:</span><span>$${total.toFixed(2)}</span>
+        </div>
+      `;
+
+      document.getElementById('confirm-purchase-modal').classList.remove('hidden');
+    }
+
+    function closePurchaseConfirmModal() {
+      document.getElementById('confirm-purchase-modal').classList.add('hidden');
+    }
+
+    function finalizePurchase() {
+      const db = getDB();
+      if (!db.currentUser) return;
+
+      const cardCheck = validateCardInputsIfNeeded();
+      if (!cardCheck.ok) {
+        showToast(cardCheck.msg, 'info');
+        return;
+      }
+
+      const { pkg, total, dueNow, plan, days } = getPricingDetails();
+      const appName = deviceAppsMap[db.flowDevice] || pkg.app;
+
+      db.subscriptions.unshift({
+        id: 700 + db.subscriptions.length + 1,
+        userId: db.currentUser.id,
+        userName: db.currentUser.name,
+        userEmail: db.currentUser.email,
+        packageTitle: pkg.title,
+        device: db.flowDevice,
+        app: appName,
+        speed: pkg.speed,
+        days,
+        usersCount: pkg.usersCount,
+        hugeLibrary: !!pkg.hugeLibrary,
+        plan,
+        totalAmount: total,
+        paidAmount: dueNow,
+        paymentInfo: cardCheck.masked,
+        status: 'active',
+        createdAt: new Date().toISOString().replace('T', ' ').substring(0, 19)
+      });
+
+      db.appliedCoupon = null;
+      db.pendingCheckout = false;
+      saveDB(db);
+      closePurchaseConfirmModal();
+      window.location.href = 'customer.html';
+    }
+
+    renderOrderFlow();
+
+  </script>
+</body>
+</html>

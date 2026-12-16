@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لوحة المدير — IPTV Portal</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: #080d1a;
+      color: #f8fafc;
+      overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+    .glass-nav {
+      background: rgba(8, 13, 26, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(51, 65, 85, 0.5);
+    }
+    .hero-gradient {
+      background: radial-gradient(circle at 50% 0%, rgba(59, 130, 246, 0.22) 0%, rgba(6, 182, 212, 0.08) 42%, rgba(8, 13, 26, 0) 75%);
+    }
+
+    /* Light / Day Theme Overrides */
+    body.light-theme {
+      background-color: #f4f7fb;
+      color: #0f172a;
+    }
+    body.light-theme .glass-nav {
+      background: rgba(255, 255, 255, 0.92);
+      border-bottom-color: #cbd5e1;
+    }
+    body.light-theme .hero-gradient {
+      background: radial-gradient(circle at 50% 0%, rgba(37, 99, 235, 0.14) 0%, rgba(6, 182, 212, 0.06) 45%, rgba(244, 247, 251, 0) 75%);
+    }
+    body.light-theme .bg-slate-900,
+    body.light-theme .bg-slate-900\/90,
+    body.light-theme .bg-slate-900\/95 {
+      background-color: #ffffff !important;
+      color: #0f172a !important;
+    }
+    body.light-theme .bg-slate-950,
+    body.light-theme .bg-slate-950\/90,
+    body.light-theme .bg-slate-950\/60 {
+      background-color: #f8fafc !important;
+      color: #0f172a !important;
+    }
+    body.light-theme .bg-slate-800 {
+      background-color: #e2e8f0 !important;
+      color: #0f172a !important;
+    }
+    body.light-theme .border-slate-800,
+    body.light-theme .border-slate-800\/80,
+    body.light-theme .border-slate-800\/70,
+    body.light-theme .border-slate-800\/60,
+    body.light-theme .border-slate-700 {
+      border-color: #cbd5e1 !important;
+    }
+    body.light-theme .text-white {
+      color: #0f172a !important;
+    }
+    body.light-theme .text-slate-200,
+    body.light-theme .text-slate-300 {
+      color: #334155 !important;
+    }
+    body.light-theme .text-slate-400,
+    body.light-theme .text-slate-500 {
+      color: #64748b !important;
+    }
+    body.light-theme input,
+    body.light-theme select {
+      background-color: #ffffff !important;
+      color: #0f172a !important;
+      border-color: #cbd5e1 !important;
+    }
+    body.light-theme .pkg-card:hover {
+      background-color: #eff6ff !important;
+      border-color: #2563eb !important;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+    .animate-float-subtle { animation: floatSlow 4.5s ease-in-out infinite; }
+
+    @keyframes navPulsePop {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-2px) scale(1.03); }
+    }
+    .nav-anim-item {
+      animation: navPulsePop 3.6s ease-in-out infinite;
+    }
+    .nav-anim-item:hover {
+      transform: translateY(-2px) scale(1.05);
+      box-shadow: 0 8px 20px -6px rgba(59, 130, 246, 0.45);
+    }
+
+    .pkg-card .hover-details {
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease, opacity 0.3s ease, margin-top 0.3s ease;
+    }
+    .pkg-card:hover .hover-details {
+      max-height: 260px;
+      opacity: 1;
+      margin-top: 12px;
+    }
+    .pkg-card:hover {
+      transform: translateY(-7px) scale(1.015);
+      box-shadow: 0 18px 38px -10px rgba(59, 130, 246, 0.35);
+      border-color: rgba(34, 211, 238, 0.65);
+      background-color: #111c33;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-blue-500 selection:text-white">
+  <header id="app-header" class="glass-nav sticky top-0 z-40"></header>
+  <main class="flex-1">
+
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+        <div>
+          <span class="text-xs font-bold text-amber-400">إدارة النظام الكاملة والتقارير (للمدير فقط)</span>
+          <h1 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">لوحة تحكم المدير</h1>
+        </div>
+        <div class="flex flex-wrap gap-2.5">
+          <button onclick="openModal('add-package-modal')" class="nav-anim-item px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold transition">
+            <i class="fa-solid fa-plus ml-1"></i> إضافة باقة
+          </button>
+          <button onclick="openModal('add-coupon-modal')" class="nav-anim-item px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition">
+            <i class="fa-solid fa-ticket ml-1"></i> إضافة كوبون خصم
+          </button>
+        </div>
+      </div>
+
+      <!-- Admin-Only Reports Summary Cards -->
+      <div id="admin-reports-cards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-7"></div>
+
+      <div class="flex flex-wrap gap-2 mb-6 border-b border-slate-800 pb-4">
+        <button onclick="switchAdminTab('subscriptions')" id="atab-subscriptions" class="admin-tab px-4 py-2 rounded-xl text-xs font-bold bg-blue-600 text-white">الاشتراكات والتقسيط</button>
+        <button onclick="switchAdminTab('reports')" id="atab-reports" class="admin-tab px-4 py-2 rounded-xl text-xs font-bold bg-slate-900 text-slate-300 border border-slate-800">تقارير الطلبات والمستخدمين والأرباح</button>
+        <button onclick="switchAdminTab('packages')" id="atab-packages" class="admin-tab px-4 py-2 rounded-xl text-xs font-bold bg-slate-900 text-slate-300 border border-slate-800">الباقات والكوبونات</button>
+        <button onclick="switchAdminTab('users')" id="atab-users" class="admin-tab px-4 py-2 rounded-xl text-xs font-bold bg-slate-900 text-slate-300 border border-slate-800">المستخدمون والحظر</button>
+        <button onclick="switchAdminTab('access-logs')" id="atab-access-logs" class="admin-tab px-4 py-2 rounded-xl text-xs font-bold bg-slate-900 text-slate-300 border border-slate-800">من دخل ومن خرج</button>
+      </div>
+
+      <div id="apanel-subscriptions" class="admin-panel bg-slate-900 border border-slate-800 rounded-2xl p-6 overflow-x-auto">
+        <table class="w-full text-right text-xs">
+          <thead>
+            <tr class="border-b border-slate-800 text-slate-400">
+              <th class="pb-3 pr-2">#</th>
+              <th class="pb-3">العميل</th>
+              <th class="pb-3">الباقة</th>
+              <th class="pb-3">الجهاز / التطبيق</th>
+              <th class="pb-3">المبلغ</th>
+              <th class="pb-3">السداد</th>
+              <th class="pb-3">الحالة</th>
+              <th class="pb-3">إجراء</th>
+            </tr>
+          </thead>
+          <tbody id="admin-subs-tbody" class="divide-y divide-slate-800/60"></tbody>
+        </table>
+      </div>
+
+      <!-- Detailed Reports Tab (Admin Only) -->
+      <div id="apanel-reports" class="admin-panel hidden space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6">
+            <h3 class="font-bold text-sm text-white mb-4"><i class="fa-solid fa-chart-line text-emerald-400 ml-1.5"></i> تقرير الأرباح والطلبات</h3>
+            <div id="report-profits-box" class="space-y-2.5 text-xs"></div>
+          </div>
+          <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6">
+            <h3 class="font-bold text-sm text-white mb-4"><i class="fa-solid fa-users text-cyan-400 ml-1.5"></i> تقرير المستخدمين</h3>
+            <div id="report-users-box" class="space-y-2.5 text-xs"></div>
+          </div>
+        </div>
+
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 overflow-x-auto">
+          <h3 class="font-bold text-sm text-white mb-4">تفاصيل تقرير الطلبات والأرباح</h3>
+          <table class="w-full text-right text-xs">
+            <thead>
+              <tr class="border-b border-slate-800 text-slate-400">
+                <th class="pb-3 pr-2">رقم الطلب</th>
+                <th class="pb-3">العميل</th>
+                <th class="pb-3">الباقة</th>
+                <th class="pb-3">المدفوع</th>
+                <th class="pb-3">الإجمالي</th>
+                <th class="pb-3">الحالة</th>
+              </tr>
+            </thead>
+            <tbody id="report-orders-tbody" class="divide-y divide-slate-800/60"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="apanel-packages" class="admin-panel hidden space-y-6">
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 overflow-x-auto">
+          <h3 class="font-bold text-sm text-white mb-4">الباقات ومواصفاتها</h3>
+          <table class="w-full text-right text-xs">
+            <thead>
+              <tr class="border-b border-slate-800 text-slate-400">
+                <th class="pb-3 pr-2">الباقة</th>
+                <th class="pb-3">النوع</th>
+                <th class="pb-3">المستخدمون</th>
+                <th class="pb-3">سرعة النت</th>
+                <th class="pb-3">التطبيق</th>
+                <th class="pb-3">السعر</th>
+                <th class="pb-3">حذف</th>
+              </tr>
+            </thead>
+            <tbody id="admin-pkgs-tbody" class="divide-y divide-slate-800/60"></tbody>
+          </table>
+        </div>
+
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 overflow-x-auto">
+          <h3 class="font-bold text-sm text-white mb-4">كوبونات الخصم ومدتها</h3>
+          <table class="w-full text-right text-xs">
+            <thead>
+              <tr class="border-b border-slate-800 text-slate-400">
+                <th class="pb-3 pr-2">الكود</th>
+                <th class="pb-3">النوع</th>
+                <th class="pb-3">القيمة</th>
+                <th class="pb-3">المدة (أيام)</th>
+                <th class="pb-3">الحالة</th>
+              </tr>
+            </thead>
+            <tbody id="admin-coupons-tbody" class="divide-y divide-slate-800/60"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="apanel-users" class="admin-panel hidden bg-slate-900 border border-slate-800 rounded-2xl p-6 overflow-x-auto">
+        <table class="w-full text-right text-xs">
+          <thead>
+            <tr class="border-b border-slate-800 text-slate-400">
+              <th class="pb-3 pr-2">المستخدم</th>
+              <th class="pb-3">البريد</th>
+              <th class="pb-3">الدور</th>
+              <th class="pb-3">الحالة</th>
+              <th class="pb-3">حظر / فك الحظر</th>
+            </tr>
+          </thead>
+          <tbody id="admin-users-tbody" class="divide-y divide-slate-800/60"></tbody>
+        </table>
+      </div>
+
+      <div id="apanel-access-logs" class="admin-panel hidden bg-slate-900 border border-slate-800 rounded-2xl p-6 overflow-x-auto">
+        <table class="w-full text-right text-xs font-mono">
+          <thead>
+            <tr class="border-b border-slate-800 text-slate-400">
+              <th class="pb-3 pr-2">المستخدم</th>
+              <th class="pb-3">الحدث</th>
+              <th class="pb-3">IP</th>
+              <th class="pb-3">الوقت</th>
+            </tr>
+          </thead>
+          <tbody id="admin-logs-tbody" class="divide-y divide-slate-800/60"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <div id="add-package-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+      <div class="bg-slate-900 border border-slate-800 rounded-3xl max-w-md w-full p-6 relative">
+        <button onclick="closeModal('add-package-modal')" class="absolute top-5 left-5 w-8 h-8 rounded-xl bg-slate-800 text-slate-300 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+        <h3 class="text-lg font-extrabold text-white mb-4">إضافة باقة جديدة</h3>
+        <form onsubmit="addPackageFromAdmin(event)" class="space-y-3 text-xs">
+          <div>
+            <label class="block text-slate-400 mb-1">اسم الباقة</label>
+            <input type="text" id="adm-pkg-title" required placeholder="مثال: باقة الدوري الإنجليزي" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-white" />
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-slate-400 mb-1">نوع الباقة</label>
+              <select id="adm-pkg-section" onchange="syncAdminPackageDefaults()" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2.5 text-white">
+                <option value="movies">ترفيه (أفلام ومسلسلات)</option>
+                <option value="sports">مباريات</option>
+                <option value="vip">VIP</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-slate-400 mb-1">عدد المستخدمين</label>
+              <input type="number" id="adm-pkg-users" required min="1" value="1" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-white" />
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-slate-400 mb-1">سرعة النت المطلوبة</label>
+              <input type="text" id="adm-pkg-speed" required value="15 Mbps" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-white" />
+            </div>
+            <div>
+              <label class="block text-slate-400 mb-1">التطبيق المشغّل</label>
+              <input type="text" id="adm-pkg-app" required value="IPTV Smarters Pro" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-white" />
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-slate-400 mb-1">المدة (أيام)</label>
+              <input type="number" id="adm-pkg-days" required min="1" value="30" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-white" />
+            </div>
+            <div>
+              <label class="block text-slate-400 mb-1">السعر ($)</label>
+              <input type="number" id="adm-pkg-price" required min="1" step="0.01" value="15" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-white" />
+            </div>
+          </div>
+          <div id="adm-vip-note" class="hidden p-2.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-300 text-[11px]">
+            ميزة VIP مفعّلة تلقائياً: تضم مكتبات كبيرة من الأفلام والمسلسلات وتدعم عدة مستخدمين.
+          </div>
+          <button type="submit" class="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm">حفظ الباقة</button>
+        </form>
+      </div>
+    </div>
+
+    <div id="add-coupon-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+      <div class="bg-slate-900 border border-slate-800 rounded-3xl max-w-sm w-full p-6 relative">
+        <button onclick="closeModal('add-coupon-modal')" class="absolute top-5 left-5 w-8 h-8 rounded-xl bg-slate-800 text-slate-300 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+        <h3 class="text-lg font-extrabold text-white mb-4">إضافة كوبون خصم وتحديد مدته</h3>
+        <form onsubmit="addCouponFromAdmin(event)" class="space-y-3 text-xs">
+          <div>
+            <label class="block text-slate-400 mb-1">كود الخصم</label>
+            <input type="text" id="adm-cpn-code" required placeholder="مثال: VIP25" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-white uppercase" />
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-slate-400 mb-1">النوع</label>
+              <select id="adm-cpn-type" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2.5 text-white">
+                <option value="percentage">نسبة (%)</option>
+                <option value="fixed">مبلغ ثابت ($)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-slate-400 mb-1">القيمة</label>
+              <input type="number" id="adm-cpn-val" required min="1" value="15" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-white" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-slate-400 mb-1">مدة الكوبون (بالأيام)</label>
+            <input type="number" id="adm-cpn-days" required min="1" value="30" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-white" />
+          </div>
+          <button type="submit" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm">حفظ الكوبون</button>
+        </form>
+      </div>
+    </div>
+
+  </main>
+  <footer class="border-t border-slate-800/80 bg-slate-950/60 py-5 px-4 text-center text-xs text-slate-500">
+    IPTV Portal — متكامل مع قاعدة بيانات PostgreSQL (`iptv_db`)
+  </footer>
+  <script src="app.js"></script>
+  <script>
+    renderNavbar('admin.html');
+
+    function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
+    function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+
+    function syncAdminPackageDefaults() {
+      const sec = document.getElementById('adm-pkg-section').value;
+      const usersInput = document.getElementById('adm-pkg-users');
+      const vipNote = document.getElementById('adm-vip-note');
+      if (sec === 'vip') {
+        usersInput.value = 3;
+        vipNote.classList.remove('hidden');
+      } else {
+        usersInput.value = 1;
+        vipNote.classList.add('hidden');
+      }
+    }
+
+    function switchAdminTab(tab) {
+      document.querySelectorAll('.admin-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(`apanel-${tab}`).classList.remove('hidden');
+      document.querySelectorAll('.admin-tab').forEach(b => {
+        b.classList.remove('bg-blue-600', 'text-white');
+        b.classList.add('bg-slate-900', 'text-slate-300', 'border', 'border-slate-800');
+      });
+      const act = document.getElementById(`atab-${tab}`);
+      act.classList.add('bg-blue-600', 'text-white');
+      act.classList.remove('bg-slate-900', 'text-slate-300', 'border', 'border-slate-800');
+    }
+
+    function renderReports(db) {
+      const totalOrders = db.subscriptions.length;
+      const activeOrders = db.subscriptions.filter(s => s.status === 'active').length;
+      const customersCount = db.users.filter(u => u.role === 'customer').length;
+      const bannedCount = db.users.filter(u => u.status === 'banned').length;
+
+      const collectedProfits = db.subscriptions
+        .filter(s => s.status === 'active')
+        .reduce((acc, s) => acc + Number(s.paidAmount !== undefined ? s.paidAmount : 15), 0);
+
+      const expectedProfits = db.subscriptions
+        .filter(s => s.status === 'active')
+        .reduce((acc, s) => acc + Number(s.totalAmount !== undefined ? s.totalAmount : 15), 0);
+
+      document.getElementById('admin-reports-cards').innerHTML = `
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4">
+          <span class="text-[11px] text-slate-400">تقرير الطلبات</span>
+          <p class="text-2xl font-extrabold text-cyan-400 mt-1">${totalOrders}</p>
+          <p class="text-[11px] text-slate-400 mt-1">نشط: ${activeOrders}</p>
+        </div>
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4">
+          <span class="text-[11px] text-slate-400">تقرير المستخدمين</span>
+          <p class="text-2xl font-extrabold text-white mt-1">${customersCount}</p>
+          <p class="text-[11px] text-rose-400 mt-1">محظور: ${bannedCount}</p>
+        </div>
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4">
+          <span class="text-[11px] text-slate-400">الأرباح المحصّلة</span>
+          <p class="text-2xl font-extrabold text-emerald-400 mt-1">$${collectedProfits.toFixed(2)}</p>
+          <p class="text-[11px] text-slate-400 mt-1">دفعات مؤكدة</p>
+        </div>
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4">
+          <span class="text-[11px] text-slate-400">إجمالي قيمة الاشتراكات</span>
+          <p class="text-2xl font-extrabold text-amber-300 mt-1">$${expectedProfits.toFixed(2)}</p>
+          <p class="text-[11px] text-slate-400 mt-1">شامل الأقساط المتبقية</p>
+        </div>
+      `;
+
+      document.getElementById('report-profits-box').innerHTML = `
+        <div class="flex justify-between py-2 border-b border-slate-800"><span class="text-slate-400">عدد الطلبات الكلي:</span><span class="font-bold text-white">${totalOrders}</span></div>
+        <div class="flex justify-between py-2 border-b border-slate-800"><span class="text-slate-400">الطلبات النشطة:</span><span class="font-bold text-emerald-400">${activeOrders}</span></div>
+        <div class="flex justify-between py-2 border-b border-slate-800"><span class="text-slate-400">الأرباح المحصّلة حالياً:</span><span class="font-bold text-emerald-400">$${collectedProfits.toFixed(2)}</span></div>
+        <div class="flex justify-between py-2"><span class="text-slate-400">إجمالي أرباح الاشتراكات النشطة:</span><span class="font-bold text-amber-300">$${expectedProfits.toFixed(2)}</span></div>
+      `;
+
+      document.getElementById('report-users-box').innerHTML = `
+        <div class="flex justify-between py-2 border-b border-slate-800"><span class="text-slate-400">إجمالي الحسابات المسجلة:</span><span class="font-bold text-white">${db.users.length}</span></div>
+        <div class="flex justify-between py-2 border-b border-slate-800"><span class="text-slate-400">عدد العملاء:</span><span class="font-bold text-cyan-300">${customersCount}</span></div>
+        <div class="flex justify-between py-2"><span class="text-slate-400">المستخدمون المحظورون:</span><span class="font-bold text-rose-400">${bannedCount}</span></div>
+      `;
+
+      document.getElementById('report-orders-tbody').innerHTML = db.subscriptions.length
+        ? db.subscriptions.map(s => `
+          <tr>
+            <td class="py-3 pr-2 font-mono text-cyan-400">#${s.id}</td>
+            <td class="py-3 text-white font-bold">${s.userName}</td>
+            <td class="py-3 text-slate-300">${s.packageTitle}</td>
+            <td class="py-3 text-emerald-400 font-bold">$${Number(s.paidAmount !== undefined ? s.paidAmount : 15).toFixed(2)}</td>
+            <td class="py-3 text-white">$${Number(s.totalAmount !== undefined ? s.totalAmount : 15).toFixed(2)}</td>
+            <td class="py-3">${s.status === 'active' ? '<span class="text-emerald-400 font-bold">نشط</span>' : '<span class="text-rose-400 font-bold">ملغي</span>'}</td>
+          </tr>
+        `).join('')
+        : `<tr><td colspan="6" class="py-6 text-center text-slate-400">لا توجد طلبات مسجلة حتى الآن.</td></tr>`;
+    }
+
+    function renderAdmin() {
+      const db = getDB();
+      if (!db.currentUser || db.currentUser.role !== 'admin') {
+        window.location.href = 'auth.html';
+        return;
+      }
+
+      renderReports(db);
+
+      document.getElementById('admin-subs-tbody').innerHTML = db.subscriptions.map(s => `
+        <tr>
+          <td class="py-3 pr-2 font-mono text-cyan-400">#${s.id}</td>
+          <td class="py-3 text-white font-bold">${s.userName}</td>
+          <td class="py-3 text-slate-300">${s.packageTitle}</td>
+          <td class="py-3 text-slate-300">${s.device} (${s.app})</td>
+          <td class="py-3 text-emerald-400 font-bold">$${Number(s.paidAmount !== undefined ? s.paidAmount : 15).toFixed(2)}</td>
+          <td class="py-3">${s.plan === 'installment' ? '<span class="text-amber-400 font-bold">تقسيط</span>' : 'كامل'}</td>
+          <td class="py-3">${s.status === 'active' ? '<span class="text-emerald-400 font-bold">نشط</span>' : '<span class="text-rose-400 font-bold">ملغي</span>'}</td>
+          <td class="py-3"><button onclick="toggleSubStatus(${s.id})" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-white font-bold">${s.status === 'active' ? 'إلغاء' : 'تفعيل'}</button></td>
+        </tr>
+      `).join('');
+
+      document.getElementById('admin-pkgs-tbody').innerHTML = db.packages.map(p => `
+        <tr>
+          <td class="py-3 pr-2 font-bold text-white">${p.title}</td>
+          <td class="py-3 text-cyan-300">${p.section}</td>
+          <td class="py-3 text-amber-300">${p.usersCount > 1 ? p.usersCount + ' مستخدمين' : 'مستخدم واحد'}</td>
+          <td class="py-3 text-emerald-300">${p.speed}</td>
+          <td class="py-3 text-slate-300">${p.app}</td>
+          <td class="py-3 text-white font-bold">$${Number(p.price).toFixed(2)}</td>
+          <td class="py-3"><button onclick="deletePkg(${p.id})" class="text-rose-400 hover:underline font-bold">حذف</button></td>
+        </tr>
+      `).join('');
+
+      document.getElementById('admin-coupons-tbody').innerHTML = db.coupons.map(c => `
+        <tr>
+          <td class="py-3 pr-2 font-mono text-cyan-300 font-bold">${c.code}</td>
+          <td class="py-3 text-slate-300">${c.type === 'percentage' ? 'نسبة' : 'ثابت'}</td>
+          <td class="py-3 text-emerald-400 font-bold">${c.type === 'percentage' ? c.value + '%' : '$' + c.value}</td>
+          <td class="py-3 text-amber-300 font-bold">${c.durationDays || 30} يوم</td>
+          <td class="py-3 text-emerald-400">مفعل</td>
+        </tr>
+      `).join('');
+
+      document.getElementById('admin-users-tbody').innerHTML = db.users.map(u => `
+        <tr>
+          <td class="py-3 pr-2 font-bold text-white">${u.name}</td>
+          <td class="py-3 text-slate-300">${u.email}</td>
+          <td class="py-3 text-cyan-300">${u.role}</td>
+          <td class="py-3">${u.status === 'banned' ? '<span class="text-rose-400 font-bold">محظور</span>' : '<span class="text-emerald-400 font-bold">نشط</span>'}</td>
+          <td class="py-3">
+            ${u.role === 'admin' ? '<span class="text-slate-500">المدير</span>' : `<button onclick="toggleBan(${u.id})" class="px-2.5 py-1 rounded-lg bg-rose-500/20 text-rose-300 font-bold">${u.status === 'banned' ? 'فك الحظر' : 'حظر'}</button>`}
+          </td>
+        </tr>
+      `).join('');
+
+      document.getElementById('admin-logs-tbody').innerHTML = db.accessLogs.map(l => `
+        <tr>
+          <td class="py-2.5 pr-2 text-white">${l.user}</td>
+          <td class="py-2.5 text-cyan-300">${l.event}</td>
+          <td class="py-2.5 text-slate-400">${l.ip}</td>
+          <td class="py-2.5 text-slate-400">${l.time}</td>
+        </tr>
+      `).join('');
+    }
+
+    function addPackageFromAdmin(e) {
+      e.preventDefault();
+      const db = getDB();
+      const title = document.getElementById('adm-pkg-title').value.trim();
+      const section = document.getElementById('adm-pkg-section').value;
+      const usersCount = Number(document.getElementById('adm-pkg-users').value);
+      const speed = document.getElementById('adm-pkg-speed').value.trim();
+      const app = document.getElementById('adm-pkg-app').value.trim();
+      const days = Number(document.getElementById('adm-pkg-days').value);
+      const price = Number(document.getElementById('adm-pkg-price').value);
+
+      db.packages.push({
+        id: Date.now(),
+        section,
+        title,
+        usersCount,
+        speed,
+        app,
+        hugeLibrary: section === 'vip',
+        days,
+        price
+      });
+      saveDB(db);
+      closeModal('add-package-modal');
+      e.target.reset();
+      syncAdminPackageDefaults();
+      showToast('تمت إضافة الباقة بنجاح.', 'success');
+      renderAdmin();
+    }
+
+    function addCouponFromAdmin(e) {
+      e.preventDefault();
+      const db = getDB();
+      const code = document.getElementById('adm-cpn-code').value.trim().toUpperCase();
+      const type = document.getElementById('adm-cpn-type').value;
+      const value = Number(document.getElementById('adm-cpn-val').value);
+      const durationDays = Number(document.getElementById('adm-cpn-days').value);
+      db.coupons.push({ code, type, value, durationDays, active: true });
+      saveDB(db);
+      closeModal('add-coupon-modal');
+      e.target.reset();
+      showToast('تم إضافة الكوبون وتحديد مدته بنجاح.', 'success');
+      renderAdmin();
+    }
+
+    function toggleSubStatus(id) {
+      const db = getDB();
+      const s = db.subscriptions.find(x => x.id === id);
+      if (s) s.status = s.status === 'active' ? 'cancelled' : 'active';
+      saveDB(db);
+      renderAdmin();
+    }
+
+    function deletePkg(id) {
+      const db = getDB();
+      db.packages = db.packages.filter(x => x.id !== id);
+      saveDB(db);
+      renderAdmin();
+    }
+
+    function toggleBan(id) {
+      const db = getDB();
+      const u = db.users.find(x => x.id === id);
+      if (u && u.role !== 'admin') u.status = u.status === 'banned' ? 'active' : 'banned';
+      saveDB(db);
+      renderAdmin();
+    }
+
+    renderAdmin();
+
+  </script>
+</body>
+</html>
